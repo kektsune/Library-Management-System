@@ -135,8 +135,9 @@ class Member(Category):
         for x in cls.memberList:
             cls.row_num += 1
             Label(memberGrid, text=f"This member's name is {x.first_name} {x.last_name} | Their ID number is: {x.id}").grid(row=cls.row_num, column=0)
-            
-        Button(memberGrid, text="Back", command=main_menu).grid(row=cls.row_num + 1, column=0)
+        
+        if cls.row_num != 0:
+            Button(memberGrid, text="Back", command=main_menu).grid(row=cls.row_num + 1, column=0)
 
 
 
