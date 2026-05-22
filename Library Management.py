@@ -26,33 +26,33 @@ memberGrid = None
 
 # ------------------- CLASSES/OBJECTS ------------------- #
 
-class Category:
+class Category: #Overarching category class shared by Book and Member
 
     row_num = 0
 
-class Book(Category): #Book class
+class Book(Category): 
 
-    bookList = [] #List of books
+    bookList = [] 
 
-    def __init__(self, title, author, isbn, is_available=True): #self initialize constructor for book
+    def __init__(self, title, author, isbn, is_available=True): #Constructor for creating a book object
         self.title = title
         self.author = author
         self.isbn = isbn
         self.is_available = is_available
 
-    @classmethod #Class method to add book
+    @classmethod #Adds a new book to the library
     def add_book(cls, title, author, isbn): 
         new_book = Book(title, author, isbn, True) #With the passed in variables, make a new book
         cls.bookList.append(new_book)
 
-    @classmethod
+    @classmethod #Removes a book from the system
     def remove_book(cls, title, author, isbn):
         for x in cls.bookList:
             if x.title == title and x.author == author and x.isbn == isbn:
                 cls.bookList.remove(x)
                 break
 
-    @classmethod
+    @classmethod #Displays all books currently in the system
     def book_stats(cls):
 
         cls.row_num = 0
@@ -67,7 +67,7 @@ class Book(Category): #Book class
             Label(bookGrid, text=f"This book's title is: {x.title} | This book's author is: {x.author} | This book's isbn is: {x.isbn} | Book availability: {x.is_available}").grid(row = cls.row_num, column = 0)
         Button(bookGrid, text="Back", command=main_menu).grid(row=cls.row_num + 1, column=0)
 
-    @classmethod
+    @classmethod #Checks if the book is available to borrow
     def book_availability(cls, title, author, isbn):
 
         for x in cls.bookList:
@@ -85,7 +85,7 @@ class Book(Category): #Book class
 
         Label(borrowBookGrid, text="Book doesn't exist").grid(row=11, column=0)
 
-    @classmethod
+    @classmethod #Checks if the book is valid for returning
     def return_state(cls, title, author, isbn):
 
         for x in cls.bookList:
@@ -102,28 +102,28 @@ class Book(Category): #Book class
         Label(returnBookGrid, text="Book doesn't exist").grid(row=11, column=0)
                 
 
-class Member(Category): #Member class
+class Member(Category):
 
     memberList = []
 
-    def __init__(self, first_name, last_name, id): #self initialize constructor for member
+    def __init__(self, first_name, last_name, id): #Constructor for creating a member object
         self.first_name = first_name
         self.last_name = last_name
         self.id = id
 
-    @classmethod
+    @classmethod #Adds a member to the system
     def add_member(cls, first_name, last_name, id):
         new_member = Member(first_name, last_name, id)
         cls.memberList.append(new_member)
 
-    @classmethod
+    @classmethod #Removes a member from the system
     def remove_member(cls, first_name, last_name, id):
         for x in cls.memberList:
             if x.first_name == first_name and x.last_name == last_name and x.id == id:
                 cls.memberList.remove(x)
                 break
 
-    @classmethod
+    @classmethod #A function that lists all members and their values/stats
     def member_stats(cls):
 
         cls.row_num = 0
@@ -142,6 +142,7 @@ class Member(Category): #Member class
 
 # ------------------- FUNCTIONS ------------------- #
 
+# Checks the list of books in the library
 def book_check():
     global bookGrid
 
@@ -157,6 +158,7 @@ def book_check():
 
     Book.book_stats()
 
+# The menu for adding a book to the library, prompts the user for book info
 def book_add_menu(): 
     global bookTitleEntry, bookAuthorEntry, bookISBNEntry, bookAddGrid
 
@@ -202,12 +204,13 @@ def book_add_menu():
     bookAddBack = Button(bookAddGrid, text="Back", command=main_menu)
     bookAddBack.grid(row=10, column=0)
 
+#On button press, submit the information added in the entry boxes, pass to add_book class method
 def book_add():
     title = bookTitleEntry.get()
     author = bookAuthorEntry.get()
     isbn = bookISBNEntry.get()
 
-    Book.add_book(title, author, isbn) #Call on the book object and its method, pass in the variables
+    Book.add_book(title, author, isbn) 
 
     Label(bookAddGrid, text="Book has been added").grid(row=11, column=0)
 
@@ -215,6 +218,7 @@ def book_add():
     bookAuthorEntry.delete(0,END)
     bookISBNEntry.delete(0,END)
 
+# The menu for adding a member, prompts user for member/person information
 def member_add_menu(): 
     global memberFirstEntry, memberLastEntry, memberIDEntry, memberAddGrid
 
@@ -238,7 +242,7 @@ def member_add_menu():
 
 
 
-    memberLastPrompt = Label(memberAddGrid, text="Type the last name of the neww member below:")
+    memberLastPrompt = Label(memberAddGrid, text="Type the last name of the new member below:")
     memberLastPrompt.grid(row=4, column=0)
 
     memberLastEntry = Entry(memberAddGrid)
@@ -260,6 +264,7 @@ def member_add_menu():
     memberAddBack = Button(memberAddGrid, text="Back", command=main_menu)
     memberAddBack.grid(row=10, column=0)
 
+#On button click, add a member, passing in their information to the add_member class method
 def member_add():
     first_name = memberFirstEntry.get()
     last_name = memberLastEntry.get()
@@ -273,7 +278,7 @@ def member_add():
     memberLastEntry.delete(0,END)
     memberIDEntry.delete(0,END)
 
-
+# The menu for removing a book, prompts user for book information
 def remove_book_menu():
     global bookTitleRemovalEntry, bookAuthorRemovalEntry, bookISBNRemovalEntry, bookRemoveGrid
 
@@ -313,6 +318,7 @@ def remove_book_menu():
     bookRemoveBack = Button(bookRemoveGrid, text="Back", command=main_menu)
     bookRemoveBack.grid(row=10, column=0)
 
+# On button click, removes the book with the matching information from the library entirely
 def book_removal():
     title = bookTitleRemovalEntry.get()
     author = bookAuthorRemovalEntry.get()
@@ -326,6 +332,7 @@ def book_removal():
     bookAuthorRemovalEntry.delete(0,END)
     bookISBNRemovalEntry.delete(0,END)
 
+# The menu for removing a member, prompts the user for information on the member
 def remove_member_menu():
     global memberFirstRemovalEntry, memberLastRemovalEntry, memberIDRemovalEntry, memberRemoveGrid
 
@@ -365,6 +372,7 @@ def remove_member_menu():
     memberRemoveBack = Button(memberRemoveGrid, text="Back", command=main_menu)
     memberRemoveBack.grid(row=10, column=0)
 
+# On button click, collects the information from the entry boxes and uses it to remove a member (passes in via remove_member)
 def member_removal():
     first_name = memberFirstRemovalEntry.get()
     last_name = memberLastRemovalEntry.get()
@@ -378,6 +386,7 @@ def member_removal():
     memberLastRemovalEntry.delete(0,END)
     memberIDRemovalEntry.delete(0,END)
 
+# Prompts the user for book information to borrow a book
 def borrow_book():
     global borrowBookGrid, borrowTitleEntry, borrowAuthorEntry, borrowISBNEntry
 
@@ -417,6 +426,7 @@ def borrow_book():
     borrowBack = Button(borrowBookGrid, text="Back", command=main_menu)
     borrowBack.grid(row=10, column=0)
 
+# Passes in input from entry widgets to check for availability in book_availability
 def check_availability():
     title = borrowTitleEntry.get()
     author = borrowAuthorEntry.get()
@@ -428,6 +438,7 @@ def check_availability():
     borrowAuthorEntry.delete(0,END)
     borrowISBNEntry.delete(0,END)
 
+# A menu that prompts the user for book information to return their book
 def return_book():
     global returnBookGrid, returnTitleEntry, returnAuthorEntry, returnISBNEntry
 
@@ -467,6 +478,7 @@ def return_book():
     returnBack = Button(returnBookGrid, text="Back", command=main_menu)
     returnBack.grid(row=10, column=0)
 
+#Verifies that the book can be returned
 def check_state():
     title = returnTitleEntry.get()
     author = returnAuthorEntry.get()
@@ -478,6 +490,7 @@ def check_state():
     returnAuthorEntry.delete(0,END)
     returnISBNEntry.delete(0,END)
 
+# Checks all members that exist in the system
 def member_list_menu():
     global memberGrid
 
@@ -493,7 +506,7 @@ def member_list_menu():
 
     Member.member_stats()
 
-
+#Creates and Displays the Main menu
 def main_menu():
     global systemGrid
 
